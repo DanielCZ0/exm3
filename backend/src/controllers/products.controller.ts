@@ -19,7 +19,6 @@ export class ProductController {
         count
       });
     } catch (error) {
-      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -33,7 +32,6 @@ export class ProductController {
       }
       res.status(200).json(product);
     } catch (error) {
-      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -43,7 +41,6 @@ export class ProductController {
       const product = await Product.create(req.body);
       res.status(201).json({ message: "product created", product });
     } catch (error) {
-      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -60,7 +57,6 @@ export class ProductController {
       await product.save();
       res.status(200).json({ message: "product updated", product });
     } catch (error) {
-      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -77,7 +73,6 @@ export class ProductController {
       await product.save();
       res.status(200).json({ message: "product deleted" });
     } catch (error) {
-      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }

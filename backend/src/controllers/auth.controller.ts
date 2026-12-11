@@ -23,7 +23,6 @@ export class AuthController {
       await User.create({ ...req.body, password: hashed });
       res.status(201).json({ message: "user created" });
     } catch (error) {
-      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -62,7 +61,6 @@ export class AuthController {
         
 
     } catch (error) {
-         console.log('internal server error' + error);
          res.status(500).json({ message: "internal server error" });
 
     }

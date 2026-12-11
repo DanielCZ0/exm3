@@ -23,7 +23,6 @@ export const isAuthMiddleware = async (req:Request, res:Response, next:NextFunct
 
         next();
     } catch (error) {
-        console.log('internal server error' + error);
         res.status(500) 
     }
 }
